@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>online QuizHub | Challenge Your Mind</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/index.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <h1 class="logo">Online Quiz</h1>
+      <nav>
+        <a th:href="@{/signup}" class="nav-link">Signup</a>
+        <a th:href="@{/login}" class="nav-button">Login</a>
+      </nav>
+    </header>
+
+    <main class="hero-section">
+      <div class="hero-content">
+        <h2>Challenge Your Mind. **Master the Topic.**</h2>
+        <p class="tagline">
+          The ultimate platform for learning, fun, and creating quizzes
+          effortlessly.
+        </p>
+
+        <div class="cta-container">
+          <div class="cta-box participant-box">
+            <h3>Ready to Play?</h3>
+            <p>Test your knowledge with our curated list of quizzes now!</p>
+            <a th:href="@{/signup}" class="btn btn-primary"
+              >Start a Quiz Now!</a
+            >
+          </div>
+
+          <div class="cta-box admin-box">
+            <h3>Build Your Own Quiz.</h3>
+            <p>
+              Design, deploy, and manage custom quizzes with our intuitive
+              creator tool.
+            </p>
+            <a th:href="@{/signup}" class="btn btn-secondary"
+              >Create a New Quiz</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="creator-guide-section">
+      <div class="guide-content">
+        <div class="flex-container">
+          <div class="quiz-image-wrapper">
+            <img
+              src="/images/quiz1.jpg"
+              alt="Quiz Illustration"
+              class="intro-image"
+            />
+          </div>
+
+          <div class="text-content">
+            <h2 class="section-title">Create Your Own Quiz</h2>
+            <p class="section-subtitle">
+              Building a quiz in QuizApplication is simple! Just add your
+              questions, set the correct answers, and you’re ready to go. Use
+              your quiz for learning, test knowledge, or have fun with friends.
+              Combine quiz questions with explanations, hints, or extra content
+              to make your quizzes more interactive and engaging.
+            </p>
+          </div>
+        </div>
+
+        <div class="quizflex-container">
+          <div class="quizapp-image-wrapper">
+            <img
+              src="/images/quiz2.jpg"
+              alt="Quiz Illustration"
+              class="intro-image2"
+            />
+          </div>
+
+          <div class="join-Quiz-content">
+            <h2 class="section-title">Join & Take Quizzes</h2>
+            <p class="section-subtitle">
+              Participating in a quiz on QuizApplication is quick and easy!
+              Browse available quizzes, answer questions, and complete the quiz.
+              Compete with friends, test your knowledge, and get your scores
+              delivered directly via email. Discover new topics, challenge
+              yourself, and stay motivated to learn more every day. Your
+              progress is tracked automatically, so you can focus on enjoying
+              the quiz experience.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps-container">
+          <div class="step-card">
+            <span class="step-number">1</span>
+            <h4>Create & Learn</h4>
+            <p>
+              Build your own quizzes effortlessly using our
+              <strong>easy-to-use editor</strong>. Add questions,
+              multiple-choice options, and mark the correct answers in just a
+              few clicks. Perfect for learning, testing knowledge, or fun
+              challenges!
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">2</span>
+            <h4>Track & Improve</h4>
+            <p>
+              Monitor participants’ performance with
+              <strong>real-time results</strong>. Analyze scores and responses
+              to identify strengths, weaknesses, and improve learning outcomes
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">3</span>
+            <h4>Fun & Interactive</h4>
+            <p>
+              Make learning enjoyable with <strong>interactive quizzes</strong>,
+              instant feedback, and visually appealing designs. Challenge
+              friends, classmates, or colleagues in a gamified way!
+            </p>
+          </div>
+        </div>
+
+        <div class="admin-cta-footer">
+          <a th:href="@{/login}" class="btn btn-secondary">
+            Start Creating Your Quiz Now!
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <p>&copy; 2025 Online QuizHub. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

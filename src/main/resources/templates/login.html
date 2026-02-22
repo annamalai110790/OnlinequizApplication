@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Online Quiz</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: white;
+        font-family: "Poppins", sans-serif;
+        padding-top: 80px;
+      }
+      .login-container {
+        max-width: 400px;
+        margin: 95px auto;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        flex-grow: 1;
+      }
+      .navbar {
+        background: linear-gradient(90deg, #fe54bd, #1c43f3);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1030;
+      }
+      .navbar .btn {
+        margin-left: 10px;
+      }
+      .navbar-brand,
+      .navbar-text {
+        color: white !important;
+        font-weight: 700;
+        padding-left: 30px;
+        font-size: x-large;
+      }
+      h2 {
+        color: #720c7c;
+        font-weight: 700;
+        text-align: center;
+      }
+      h3 {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 25px;
+        text-align: center;
+      }
+      .btn-primary {
+        background-color: #61a1f5;
+        border: none;
+      }
+      .btn-primary:hover {
+        background-color: #004aad;
+      }
+      .text-link {
+        text-align: center;
+        margin-top: 15px;
+      }
+      .text-link a {
+        color: #004aad;
+        text-decoration: none;
+      }
+      .text-link a:hover {
+        text-decoration: underline;
+      }
+      .alert {
+        text-align: center;
+      }
+      .footer {
+        width: 100%;
+        font-size: 0.95rem;
+        letter-spacing: 0.3px;
+        box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2);
+        background: linear-gradient(90deg, #1c43f3, #e21795);
+        color: white;
+        text-align: center;
+        padding: 5px 0;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 1030;
+      }
+
+      body {
+        margin-bottom: 45px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Online Quiz</a>
+      </div>
+      <a href="/signup" class="btn btn-outline-light">Signup</a>
+      <a href="/" class="btn btn-outline-light">Home</a>
+    </nav>
+
+    <div class="login-container">
+      <h2>Online Quiz</h2>
+      <h3>Login</h3>
+
+      <div
+        th:if="${loginError}"
+        style="
+          color: red;
+          font-weight: 400;
+          margin-bottom: 15px;
+          text-align: center;
+        "
+        th:text="${loginError}"
+      ></div>
+
+      <form th:action="@{/login}" method="post" th:object="${loginDTO}">
+        <div class="mb-3">
+          <label>Email:</label>
+          <input
+            type="email"
+            th:field="*{email}"
+            class="form-control"
+            placeholder="Enter email"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label>Password:</label>
+          <input
+            type="password"
+            th:field="*{password}"
+            class="form-control"
+            placeholder="Enter password"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-2">Login</button>
+      </form>
+
+      <div class="text-link">
+        Don't have an account? <a href="/signup">Sign Up here</a>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p class="mb-1">
+        &copy; 2025 Online QuizHub System. All rights reserved.
+      </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

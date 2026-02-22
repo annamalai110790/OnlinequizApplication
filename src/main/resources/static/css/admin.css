@@ -1,0 +1,399 @@
+  body {
+        background: #f5f7fa;
+        font-family: "Segoe UI", sans-serif;
+      }
+      .sidebar {
+        width: 250px;
+        background: #1f2937;
+        height: 100vh;
+        position: fixed;
+        color: white;
+        padding: 20px;
+      }
+      .sidebar h2 {
+        color: #fff;
+        font-size: 22px;
+        margin-bottom: 20px;
+      }
+      .sidebar a {
+        color: #cbd5e1;
+        display: block;
+        margin: 12px 0;
+        text-decoration: none;
+        font-size: 16px;
+      }
+      .sidebar a:hover {
+        color: #fff;
+      }
+      .content {
+        margin-left: 260px;
+        padding: 25px;
+      }
+      .card-header {
+        background: #2563eb;
+        color: white;
+      }
+      table thead {
+        background: #374151;
+        color: white;
+      }
+      .action-btns a {
+        margin-right: 10px;
+      }
+      /* Question Card Styling */
+      .question-card {
+        border-left: 5px solid #28a745;
+      }
+
+      .left-aligned-section {
+        width: 80%; /* adjust as needed */
+        max-width: 1200px;
+        margin-left: 0;
+      }
+
+    .form-label {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #2c3e50;
+  }
+
+  /*
+ * General Styles and Variables
+ */
+:root {
+    --sidebar-width: 250px;
+    --sidebar-bg: #212529; 
+    --sidebar-text: #f8f9fa;
+    --primary-color: #0d6efd; 
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6; 
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/*
+ * Sidebar Styles
+ */
+.sidebar {
+    width: var(--sidebar-width);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    font-size: 1.25rem;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.sidebar a, .sidebar button {
+    display: block;
+    color: #ced4da;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    text-align: left; 
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+}
+
+.sidebar a:hover, .sidebar button:hover, .sidebar .active {
+    background-color: #343a40; 
+    color: white;
+}
+
+.sidebar .btn-light {
+    background-color: #495057; 
+    color: white;
+    font-weight: bold;
+}
+
+.sidebar .btn-light:hover {
+    background-color: #5a6268;
+    color: white;
+}
+
+
+.profile-dropdown {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+#profileLink {
+    cursor: pointer;
+    padding: 10px 15px;
+}
+
+#profileDropdownContent {
+   
+    padding: 10px 15px;
+    border-left: 3px solid var(--primary-color);
+    margin-top: 5px;
+    background-color: #343a40; 
+    color: #e9ecef;
+    border-radius: 0 5px 5px 0;
+}
+
+#profileDropdownContent div {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+
+.content {
+    margin-left: var(--sidebar-width); 
+    padding: 30px;
+}
+
+.content h2 {
+    font-weight: 300;
+    color: #343a40;
+}
+
+/* Welcome User Name Style */
+.content h2 .text-primary {
+    font-weight: 600;
+}
+
+
+.card-header {
+    font-weight: 600;
+}
+
+.table thead th {
+   
+    background-color: #343a40 !important;
+    color: white;
+    border: none;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+
+.table-bordered th, .table-bordered td {
+    border-color: #dee2e6;
+}
+
+
+.action-btns .btn {
+    min-width: 70px; 
+    font-size: 0.85rem;
+    padding: 5px 10px;
+}
+
+
+.row.g-1.align-items-center {
+    margin-left: -5px; 
+    margin-right: -5px;
+}
+
+.form-control-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+
+
+:root {
+    --sidebar-width: 250px;
+    --sidebar-bg: #212529; 
+    --sidebar-text: #f8f9fa;
+    --primary-color: #0d6efd;
+    --main-bg: #f4f7f6; 
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--main-bg); 
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+
+.sidebar {
+    width: var(--sidebar-width);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: #1f2937; 
+    color: var(--sidebar-text);
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    /* "Admin Panel" text */
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    color: white;
+}
+
+
+.sidebar a, .sidebar button {
+    display: flex; 
+    align-items: center;
+    color: #cbd5e1;
+    padding: 10px 15px;
+    margin-bottom: 5px;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background-color 0.3s, color 0.3s;
+    text-align: left;
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background-color: #374151; 
+    color: white;
+}
+
+.sidebar button.btn-light.btn-sm {
+    background-color: transparent; 
+    color: #cbd5e1;
+    font-weight: normal;
+    padding: 10px 15px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+.sidebar button.btn-light.btn-sm:hover {
+    background-color: #374151;
+    color: white;
+}
+
+
+.profile-dropdown a {
+    padding: 10px 15px;
+    margin-bottom: 5px;
+}
+
+#profileDropdownContent {
+    padding: 10px 15px 10px 25px; 
+    border-left: none; 
+    margin-top: 0;
+    background-color: transparent; 
+    color: #e9ecef;
+    border-radius: 0;
+}
+
+
+
+.content {
+    margin-left: var(--sidebar-width); 
+    padding: 30px;
+}
+
+.content h2 {
+    font-weight: 300;
+    color: #343a40;
+}
+
+
+.content h2 .text-primary {
+    font-weight: 600;
+}
+
+
+.card-header.bg-primary {
+  
+    background-color: #2563eb !important; 
+    color: white;
+    font-weight: 600;
+    padding: 10px 20px;
+}
+
+
+.card-header .btn-light {
+    background-color: white !important;
+    color: #2563eb !important;
+    font-weight: bold;
+    padding: 5px 10px;
+}
+
+.card-header .btn-light:hover {
+    background-color: #e9ecef !important;
+}
+
+
+.table thead th {
+   
+    background-color: #374151 !important; 
+    color: white;
+    font-weight: 500;
+    border: none;
+    padding: 10px 15px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+
+.action-btns .btn {
+    min-width: 70px; 
+    font-size: 0.85rem;
+    padding: 5px 8px;
+}
+
+
+.modal-header.bg-primary {
+    background-color: #2563eb !important; 
+}
+
+.btn-close.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(200%); 
+}
+
+.card-header-custom {
+  background-color: #720c7c;
+  color: #ffffff;
+}
+
+.modal-header-custom {
+  background-color: #720c7c;
+  color: #ffffff;
+}
+
+.quiz-details-title {
+    color: #720c7c;       
+    font-weight: 600;      
+    letter-spacing: 0.5px; 
+    font-size: 1rem;       
+}
+
+
+.btn-gradient {
+    background: linear-gradient(90deg, #ff66c4, #5170ff);
+    color: white;
+    border: none;
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

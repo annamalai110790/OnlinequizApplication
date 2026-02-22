@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Participant Dashboard</title>
+
+    <!-- BOOTSTRAP -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- ICONS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="/css/participant.css" />
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h2>Participant Panel</h2>
+      <a
+        href="/participant/dashboard"
+        th:classappend="${activePage == null or activePage == 'dashboard'} ? 'active' : ''"
+      >
+        🏠 Dashboard
+      </a>
+      <button
+        onclick="window.location='/participant/attempts'"
+        th:classappend="${activePage == 'attempts'} ? 'active' : ''"
+      >
+        📜 Attempts
+      </button>
+      <!-- My Profile Dropdown -->
+      <div class="profile-dropdown">
+        <a href="#" id="profileLink">👤 My Profile ▾</a>
+        <div
+          id="profileDropdownContent"
+          style="display: none; padding-left: 10px; margin-top: 5px"
+        >
+          <div><strong>ID:</strong> <span id="userId"></span></div>
+          <div><strong>Name:</strong> <span id="userName"></span></div>
+          <div><strong>Email:</strong> <span id="userEmail"></span></div>
+          <div><strong>Role:</strong> <span id="userRole"></span></div>
+        </div>
+      </div>
+      <hr style="background: #444" />
+      <a href="/logout">🚪 Logout</a>
+
+      <div
+        id="user-info"
+        th:data-user-id="${userId}"
+        style="display: none"
+      ></div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+       <p class="quote-text text-center fst-italic">
+       “Knowledge is the treasure, and quizzes are the key.”
+      </p>
+      <!-- Dashboard Quizzes -->
+      <div th:if="${quizzes != null}">
+        <h2>Your Available Quizzes</h2>
+        <p class="text-muted">Choose a quiz and start answering.</p>
+        <div class="row mt-4">
+          <div class="col-md-4 mb-4" th:each="quiz : ${quizzes}">
+            <div class="card quiz-card shadow-sm p-4">
+              <h4 th:text="${quiz.title}">Quiz Title</h4>
+              <p th:text="${quiz.description}">Description</p>
+              <button
+                class="btn gradient-btn w-100 text-white mt-3"
+                th:onclick="'window.location=\'/participant/start/' + ${quiz.id} + '\';'"
+              >
+                Start Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Questions -->
+      <div th:if="${quiz != null}">
+        <h2 th:text="${quiz.title}"></h2>
+        <p th:text="${quiz.description}" class="text-muted"></p>
+
+        <div class="digital-timer-alert mx-auto">
+          Time Remaining:
+          <span id="timer" class="digital-timer-display">00:00</span>
+        </div>
+
+        <form id="quizForm" method="post">
+          <input type="hidden" id="quizId" th:value="${quiz.id}" />
+          <input type="hidden" id="userId" th:value="${session.userId}" />
+
+          <div
+            th:each="q, iter : ${quiz.questions}"
+            class="mb-4 p-4 border rounded shadow-sm"
+          >
+            <h5>
+              Q[[${iter.index + 1}]]: <span th:text="${q.question}"></span>
+            </h5>
+            <div class="mt-3">
+              <div
+                class="option-box"
+                onclick="selectOption(this)"
+                data-option="A"
+              >
+                <input
+                  type="radio"
+                  th:id="'q' + ${q.id} + '_A'"
+                  th:name="'question_' + ${q.id}"
+                  value="A"
+                  hidden
+                />
+                <span th:text="${q.optionA}"></span>
+              </div>
+              <div
+                class="option-box mt-2"
+                onclick="selectOption(this)"
+                data-option="B"
+              >
+                <input
+                  type="radio"
+                  th:id="'q' + ${q.id} + '_B'"
+                  th:name="'question_' + ${q.id}"
+                  value="B"
+                  hidden
+                />
+                <span th:text="${q.optionB}"></span>
+              </div>
+              <div
+                class="option-box mt-2"
+                onclick="selectOption(this)"
+                data-option="C"
+              >
+                <input
+                  type="radio"
+                  th:id="'q' + ${q.id} + '_C'"
+                  th:name="'question_' + ${q.id}"
+                  value="C"
+                  hidden
+                />
+                <span th:text="${q.optionC}"></span>
+              </div>
+              <div
+                class="option-box mt-2"
+                onclick="selectOption(this)"
+                data-option="D"
+              >
+                <input
+                  type="radio"
+                  th:id="'q' + ${q.id} + '_D'"
+                  th:name="'question_' + ${q.id}"
+                  value="D"
+                  hidden
+                />
+                <span th:text="${q.optionD}"></span>
+              </div>
+            </div>
+            <input type="hidden" th:value="${q.id}" class="questionId" />
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button
+              type="button"
+              class="btn btn-custom btn-prev"
+              onclick="prevQuestion()"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              class="btn btn-custom btn-next"
+              onclick="nextQuestion()"
+            >
+              Next
+            </button>
+            <button type="submit" class="btn btn-custom btn-submit">
+              Submit Quiz
+            </button>
+          </div>
+        </form>
+      </div>
+
+  
+
+      <!-- Quiz Result -->
+      <div
+        th:if="${score != null}"
+        class="quiz-result animate__animated animate__fadeIn"
+      >
+        <h2 class="text-center mb-4">🎉 Quiz Completed!</h2>
+
+        <div class="alert alert-info shadow-lg p-4 text-center">
+          <h4 class="score-display mb-3">
+            Your Score:
+            <span th:text="${score}" class="score-number"></span> /
+            <span th:text="${totalQuestions}"></span>
+          </h4>
+          <p th:text="${message}" class="mb-3"></p>
+          <a href="/participant/dashboard" class="btn btn-primary btn-lg"
+            >Back to Dashboard</a
+          >
+        </div>
+      </div>
+      <!-- Attempts Section -->
+        <div th:if="${attempts != null}" class="attempts-section mt-5">
+          <h2 class="attempts-title mb-4">Your Attempts</h2>
+          <div class="table-responsive">
+              <table class="table table-striped table-hover shadow-sm attempts-table">
+                  <thead class="table-dark">
+                      <tr>
+                          <th>Quiz ID</th>
+                          <th>Score</th>
+                          <th>Date</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr th:each="a : ${attempts}">
+                          <td th:text="${a.quizId}"></td>
+                          <td th:text="${a.score}"></td>
+                          <td th:text="${a.finishedAt}"></td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+       </div>
+
+      
+    <!-- CUSTOM JS -->
+    <script src="/js/participant.js"></script>
+  </body>
+</html>

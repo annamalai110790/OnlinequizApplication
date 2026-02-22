@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Quiz Admin Panel | Dashboard</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h2><i class="bi bi-gear-fill"></i> Admin Panel</h2>
+
+      <a href="/admin/dashboard" class="d-flex align-items-center">
+        <i class="bi bi-house-door-fill me-2"></i> 🏠 Dashboard
+      </a>
+
+      <button
+        class="btn btn-light btn-sm"
+        data-bs-toggle="modal"
+        data-bs-target="#createQuizModal"
+        onclick="initializeQuizForm()"
+      >
+        ➕ Create New Quiz
+      </button>
+
+      <div class="profile-dropdown">
+        <a href="#" id="profileLink">👤 My Profile ▾</a>
+        <div
+          id="profileDropdownContent"
+          style="display: none; padding-left: 10px; margin-top: 5px"
+        >
+          <div><strong>ID:</strong> <span id="userId"></span></div>
+          <div><strong>Name:</strong> <span id="userName"></span></div>
+          <div><strong>Email:</strong> <span id="userEmail"></span></div>
+          <div><strong>Role:</strong> <span id="userRole"></span></div>
+        </div>
+      </div>
+      <hr style="background: #444" />
+      <a href="/logout">🚪 Logout</a>
+
+      <div
+        id="user-info"
+        th:data-user-id="${userId}"
+        style="display: none"
+      ></div>
+    </div>
+
+    <div class="content">
+      <p class="quote-text text-center fst-italic">
+        “A good quiz is a bridge between knowledge and curiosity.”
+      </p>
+
+      <section th:if="${quizzes != null}" class="mb-5">
+        <div class="card shadow border-0">
+          <div
+            class="card-header card-header-custom d-flex justify-content-between align-items-center"
+          >
+            <h4 class="m-0">Your Quizzes</h4>
+            <button
+              class="btn btn-light btn-sm"
+              data-bs-toggle="modal"
+              data-bs-target="#createQuizModal"
+              onclick="initializeQuizForm()"
+            >
+              ➕ Create New Quiz
+            </button>
+          </div>
+
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="bg-dark text-white">
+                  <tr>
+                    <th scope="col">Quiz Title</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Total Questions</th>
+                    <th scope="col" style="width: 280px">Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr th:each="q : ${quizzes}">
+                    <td th:text="${q.title}"></td>
+                    <td th:text="${q.category}"></td>
+                    <td th:text="${#lists.size(q.questions)}"></td>
+
+                    <td class="action-btns">
+                      <div class="d-flex gap-2">
+                        <a
+                          class="btn btn-sm btn-primary"
+                          th:href="@{'/admin/quiz/edit/' + ${q.id}}"
+                          title="Edit Quiz Details"
+                        >
+                          Edit
+                        </a>
+
+                        <a
+                          class="btn btn-sm btn-info text-white"
+                          th:href="@{'/admin/quiz/' + ${q.id} + '/questions'}"
+                          title="View/Edit Questions"
+                        >
+                          Questions
+                        </a>
+
+                        <a
+                          href="javascript:void(0);"
+                          class="btn btn-danger btn-sm"
+                          th:onclick="'confirmDeleteQuiz(' + ${q.id} + ')'"
+                        >
+                          Delete
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section th:if="${quiz != null}">
+        <div class="d-flex justify-content-between align-items-center my-4">
+          <h3
+            class="my-4"
+            th:text="${quiz.id} != null ? 'Edit Quiz Details' : 'Create New Quiz'"
+          ></h3>
+
+          <!-- Top Right Close Button -->
+          <a
+            href="/admin/dashboard"
+            class="btn btn-close"
+            aria-label="Close"
+          ></a>
+        </div>
+        <div class="card shadow p-4 border-0">
+          <form
+            th:action="@{${quiz.id} != null ? '/admin/quiz/update/' + ${quiz.id} : '/admin/quiz/save'}"
+            method="post"
+          >
+            <div class="mb-3">
+              <label class="form-label">Quiz Title</label>
+
+              <input
+                type="text"
+                name="title"
+                class="form-control"
+                th:value="${quiz.title}"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Category</label>
+              <input
+                type="text"
+                name="category"
+                class="form-control"
+                th:value="${quiz.category}"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+
+              <textarea
+                name="description"
+                class="form-control"
+                rows="3"
+                th:text="${quiz.description}"
+              ></textarea>
+            </div>
+
+            <button class="btn btn-success">💾 Save Quiz Details</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <div
+      class="modal fade"
+      id="createQuizModal"
+      tabindex="-1"
+      aria-labelledby="createQuizModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div
+            class="modal-header text-white"
+            style="background-color: #720c7c"
+          >
+            <h5 class="modal-title" id="createQuizModalLabel">
+              ➕ Create New Quiz
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3 border-bottom pb-4 mb-4">
+              <h6 class="quiz-details-title">Quiz Details</h6>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Quiz Title <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  id="quizTitle"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Category <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  id="quizCategory"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Description</label>
+                <textarea
+                  id="quizDescription"
+                  class="form-control"
+                  rows="3"
+                ></textarea>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Time Limit (Seconds)</label>
+                <input
+                  type="number"
+                  id="quizTimeLimit"
+                  class="form-control"
+                  value="30"
+                />
+              </div>
+            </div>
+
+            <h6
+              class="quiz-details-title d-flex justify-content-between align-items-center"
+            >
+              Add Questions :
+            </h6>
+            <div id="questionContainer" class="p-3 border rounded"></div>
+          </div>
+          <div class="modal-footer d-flex justify-content-between">
+            <button
+              type="button"
+              class="btn btn-gradient"
+              onclick="addQuestionBlock()"
+            >
+              Add Question
+            </button>
+            <div>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                class="btn btn-success"
+                onclick="saveQuiz()"
+              >
+                💾 Save Quiz & Questions
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="editQuestionModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Question</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <input type="hidden" id="editQuestionId" />
+
+            <label>Question</label>
+            <input type="text" id="editQuestion" class="form-control mb-2" />
+
+            <div class="row">
+              <div class="col-md-6">
+                <label>Option A</label>
+                <input type="text" id="editOptionA" class="form-control mb-2" />
+              </div>
+
+              <div class="col-md-6">
+                <label>Option B</label>
+                <input type="text" id="editOptionB" class="form-control mb-2" />
+              </div>
+
+              <div class="col-md-6">
+                <label>Option C</label>
+                <input type="text" id="editOptionC" class="form-control mb-2" />
+              </div>
+
+              <div class="col-md-6">
+                <label>Option D</label>
+                <input type="text" id="editOptionD" class="form-control mb-2" />
+              </div>
+            </div>
+
+            <label>Correct Answer (A/B/C/D)</label>
+            <input type="text" id="editCorrect" class="form-control" />
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-success" onclick="updateQuestion()">
+              Update
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== VIEW QUESTIONS OF ONE QUIZ ===================== -->
+    <div
+      class="row justify-content-center"
+      style="margin-left: 280px; margin-right: 10px"
+    >
+      <div class="col-12 col-md-20 col-lg-18">
+        <section th:if="${questions != null}">
+          <div class="mt-5">
+            <h3>
+              <i class="bi bi-question-circle"></i> Questions for Quiz:
+              <span class="badge bg-secondary" th:text="${quiz.title}"></span>
+            </h3>
+
+            <div class="table-responsive">
+              <table
+                class="table table-bordered table-striped mt-3 align-middle w-100"
+              >
+                <thead>
+                  <tr>
+                    <th style="width: 35%" class="text-center">Question</th>
+                    <th style="width: 5%" class="text-center">Answer</th>
+                    <th style="width: 60%" class="text-center">
+                      Options and Update Action
+                    </th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr th:each="qn : ${questions}">
+                    <td th:text="${qn.question}"></td>
+                    <td
+                      th:text="${qn.correctAnswer}"
+                      class="text-center fw-bold"
+                    ></td>
+
+                    <td>
+                      <form
+                        th:action="@{'/admin/question/update/' + ${qn.id}}"
+                        method="post"
+                        class="row g-1 align-items-center"
+                      >
+                        <input
+                          type="hidden"
+                          name="question"
+                          th:value="${qn.question}"
+                        />
+
+                        <div class="col-2">
+                          <input
+                            type="text"
+                            class="form-control form-control-sm"
+                            name="optionA"
+                            th:value="${qn.optionA}"
+                            placeholder="A"
+                          />
+                        </div>
+                        <div class="col-2">
+                          <input
+                            type="text"
+                            class="form-control form-control-sm"
+                            name="optionB"
+                            th:value="${qn.optionB}"
+                            placeholder="B"
+                          />
+                        </div>
+                        <div class="col-2">
+                          <input
+                            type="text"
+                            class="form-control form-control-sm"
+                            name="optionC"
+                            th:value="${qn.optionC}"
+                            placeholder="C"
+                          />
+                        </div>
+                        <div class="col-2">
+                          <input
+                            type="text"
+                            class="form-control form-control-sm"
+                            name="optionD"
+                            th:value="${qn.optionD}"
+                            placeholder="D"
+                          />
+                        </div>
+                        <div class="col-1">
+                          <input
+                            type="text"
+                            class="form-control form-control-sm text-center"
+                            name="correctAnswer"
+                            th:value="${qn.correctAnswer}"
+                            maxlength="1"
+                            placeholder="Ans"
+                          />
+                        </div>
+                        <div class="col-3">
+                          <button class="btn btn-success btn-sm w-100">
+                            Update
+                          </button>
+                        </div>
+                      </form>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/admin.js"></script>
+    <script th:inline="javascript">
+      const LOGGED_IN_ADMIN_ID = /*[[${userId}]]*/ 0;
+    </script>
+  </body>
+</html>
